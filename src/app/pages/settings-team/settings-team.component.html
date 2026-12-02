@@ -119,7 +119,7 @@
       </div>
 
       @if (confirmTarget(); as target) {
-        <div class="modal-backdrop" tabindex="-1" (click)="$event.target === $event.currentTarget && closeDeactivateModal()" (keydown.escape)="closeDeactivateModal()">
+        <div class="modal-backdrop" tabindex="-1" (click)="$event.target === $event.currentTarget ? closeDeactivateModal() : undefined" (keydown.escape)="closeDeactivateModal()">
           <div class="card modal-card">
             <h2 class="serif">Desativar assento</h2>
             <p class="muted modal-intro">
@@ -160,7 +160,7 @@
       }
 
       @if (cancelInviteTarget(); as invite) {
-        <div class="modal-backdrop" tabindex="-1" (click)="$event.target === $event.currentTarget && closeCancelInviteModal()" (keydown.escape)="closeCancelInviteModal()">
+        <div class="modal-backdrop" tabindex="-1" (click)="$event.target === $event.currentTarget ? closeCancelInviteModal() : undefined" (keydown.escape)="closeCancelInviteModal()">
           <div class="card modal-card">
             <h2 class="serif">Cancelar convite</h2>
             <p class="muted modal-intro">
