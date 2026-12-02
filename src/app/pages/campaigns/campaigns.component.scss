@@ -38,22 +38,32 @@
   align-items: flex-start;
   justify-content: space-between;
   margin-bottom: 18px;
+  gap: 16px;
+
+  > div:first-child {
+    flex: 1;
+    min-width: 0;
+  }
 }
 .campaign__title-row {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 6px;
+  flex-wrap: wrap;
 }
 .campaign__title {
   font-size: 20px;
   font-weight: 600;
   color: #151A22;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .campaign__actions {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 .campaign__view {
   padding: 8px 16px;
