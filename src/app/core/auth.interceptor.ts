@@ -43,6 +43,14 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => error);
       }
       return auth.refresh().pipe(
+        // Só uma recusa do refresh prova que a sessão terminou. Erros da operação
+        // repetida (ex.: confirmação de senha) pertencem ao componente chamador.
+        catchError((refreshError: unknown) => {
+          if (refreshError instanceof HttpErrorResponse && refreshError.status === 401) {
+            auth.forceLogout();
+          }
+          return throwError(() => refreshError);
+        }),
         switchMap((session) =>
           next(
             authorized.clone({
@@ -50,10 +58,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
             }),
           ),
         ),
-        catchError(() => {
-          auth.forceLogout(); // refresh também falhou — sessão expirada de verdade, manda pro login
-          return throwError(() => error); // propaga o 401 original (não o erro do refresh) pro chamador
-        }),
       );
     }),
   );
