@@ -7,6 +7,8 @@ import { ErrorStateComponent } from '../../layout/error-state/error-state.compon
 import { DataApi } from '../../core/data-api';
 import { toLoadable } from '../../core/loadable';
 import { TeamMemberStatus, UserRole } from '../../core/models';
+import { apiErrorMessage } from '../../core/api-error-message';
+import { CopyLinkButtonComponent } from '../../layout/copy-link-button/copy-link-button.component';
 
 const STATUS_LABELS: Record<TeamMemberStatus, string> = {
   active: 'Ativo',
@@ -22,7 +24,7 @@ const ROLE_LABELS: Record<UserRole, string> = {
 @Component({
   selector: 'app-settings-team',
   standalone: true,
-  imports: [CommonModule, PageTabsComponent, ErrorStateComponent],
+  imports: [CommonModule, PageTabsComponent, ErrorStateComponent, CopyLinkButtonComponent],
   templateUrl: './settings-team.component.html',
   styleUrl: './settings-team.component.scss',
 })
@@ -139,9 +141,9 @@ export class SettingsTeamComponent {
         this.inviteLink.set(inviteLink ?? '');
         this.refreshTrigger.update((n) => n + 1);
       },
-      error: () => {
+      error: (error: unknown) => {
         this.inviting.set(false);
-        this.inviteError.set('Não foi possível enviar o convite — confira se o e-mail já não está em uso ou já tem um convite pendente.');
+        this.inviteError.set(apiErrorMessage(error, 'Não foi possível enviar o convite. Tente novamente em instantes.'));
       },
     });
   }

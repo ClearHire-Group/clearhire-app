@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { DataApi } from '../../core/data-api';
+import { apiErrorMessage } from '../../core/api-error-message';
 import { AuthShellComponent } from '../../layout/auth-shell/auth-shell.component';
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -52,9 +53,9 @@ export class AcceptInvitationComponent {
 
     this.api.acceptInvitation(token, { name: this.name().trim(), password: this.password() }).subscribe({
       next: ({ email }) => this.router.navigate(['/login'], { queryParams: { convite_aceito: '1', email } }),
-      error: () => {
+      error: (error: unknown) => {
         this.submitting.set(false);
-        this.errorMessage.set('Este convite é inválido ou expirou. Peça um novo convite ao owner da empresa.');
+        this.errorMessage.set(apiErrorMessage(error, 'Não foi possível aceitar o convite. Tente novamente em instantes.'));
       },
     });
   }
