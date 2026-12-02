@@ -52,6 +52,7 @@
             <p>
               Novo link gerado para {{ resent.email }} (o anterior parou de funcionar). Modo desenvolvimento — envie este link diretamente:
               <a [href]="resent.link">{{ resent.link }}</a>
+              <app-copy-link-button [link]="resent.link"></app-copy-link-button>
             </p>
           </div>
         }
@@ -195,6 +196,7 @@
               <p>
                 Convite criado. Modo desenvolvimento (sem e-mail real configurado) — envie este link diretamente:
                 <a [href]="inviteLink()">{{ inviteLink() }}</a>
+                <app-copy-link-button [link]="inviteLink()"></app-copy-link-button>
               </p>
             </div>
           }
