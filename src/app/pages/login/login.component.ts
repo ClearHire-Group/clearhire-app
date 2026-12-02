@@ -1,5 +1,6 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../core/auth.service';
@@ -53,9 +54,17 @@ export class LoginComponent {
     this.errorMessage.set('');
     this.auth.login({ email: this.email().trim(), password: this.password() }).subscribe({
       next: () => this.router.navigateByUrl('/dashboard'),
-      error: () => {
+      error: (error: unknown) => {
         this.submitting.set(false);
-        this.errorMessage.set('E-mail ou senha incorretos.');
+        if (error instanceof HttpErrorResponse && error.status === 401) {
+          this.errorMessage.set('E-mail ou senha incorretos.');
+        } else if (error instanceof HttpErrorResponse && error.status === 400) {
+          this.errorMessage.set('Confira o e-mail e a senha e tente novamente.');
+        } else if (error instanceof HttpErrorResponse && error.status === 429) {
+          this.errorMessage.set('Muitas tentativas. Aguarde um minuto e tente novamente.');
+        } else {
+          this.errorMessage.set('Não foi possível conectar ao serviço para entrar. Tente novamente em instantes.');
+        }
       },
     });
   }

@@ -1,7 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth.service';
+import { apiErrorMessage } from '../../core/api-error-message';
 import { AuthShellComponent } from '../../layout/auth-shell/auth-shell.component';
 
 const MIN_PASSWORD_LENGTH = 8;
@@ -61,9 +63,17 @@ export class RegisterComponent {
       })
       .subscribe({
         next: () => this.router.navigate(['/login'], { queryParams: { registrado: '1', email } }),
-        error: () => {
+        error: (error: unknown) => {
           this.submitting.set(false);
-          this.errorMessage.set('Não foi possível criar a conta — este e-mail já está cadastrado.');
+          if (error instanceof HttpErrorResponse && error.status === 409) {
+            this.errorMessage.set('Não foi possível criar a conta — este e-mail já está cadastrado. Entre com sua conta.');
+          } else if (error instanceof HttpErrorResponse && error.status === 400) {
+            this.errorMessage.set(apiErrorMessage(error, 'Confira os dados da empresa e tente novamente.'));
+          } else if (error instanceof HttpErrorResponse && error.status === 429) {
+            this.errorMessage.set('Muitas tentativas. Aguarde um minuto e tente novamente.');
+          } else {
+            this.errorMessage.set('Não foi possível conectar ao serviço para criar a conta. Tente novamente em instantes.');
+          }
         },
       });
   }
