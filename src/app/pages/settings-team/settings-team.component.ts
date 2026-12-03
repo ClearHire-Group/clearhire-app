@@ -32,7 +32,6 @@ export class SettingsTeamComponent {
   readonly subTabs: SubTab[] = [
     { label: 'Perfil da Empresa', route: ['/configuracoes'], exact: true },
     { label: 'Equipe', route: ['/configuracoes/equipe'], exact: true },
-    { label: 'Integrações', disabled: true },
   ];
 
   readonly statusLabels = STATUS_LABELS;
