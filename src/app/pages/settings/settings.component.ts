@@ -20,7 +20,6 @@ export class SettingsComponent {
   readonly subTabs: SubTab[] = [
     { label: 'Perfil da Empresa', route: ['/configuracoes'], exact: true },
     { label: 'Equipe', route: ['/configuracoes/equipe'], exact: true },
-    { label: 'Integrações', disabled: true },
   ];
 
   private api = inject(DataApi);

@@ -389,3 +389,37 @@ tr:last-child td {
     break-inside: avoid;
   }
 }
+
+@media (max-width: 1023px) {
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page-header {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .period-bar {
+    flex-wrap: wrap;
+  }
+  .funnel-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .funnel-row__name {
+    width: 100%;
+  }
+  .funnel-row__track {
+    min-width: 0;
+  }
+  .funnel-connector {
+    padding-left: 0;
+  }
+  .conversion-cell {
+    width: 100%;
+  }
+}

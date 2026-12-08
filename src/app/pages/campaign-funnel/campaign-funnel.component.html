@@ -1,29 +1,26 @@
 @if (campaignState.data(); as campaign) {
-  <div class="funnel">
+  <nav class="funnel" aria-label="Etapas do funil">
     @for (phase of campaign.phases; track phase.key; let last = $last) {
-      <div
+      <button type="button"
         class="funnel__block"
         [class.funnel__block--active]="phase.key === selectedPhase()"
-        role="button"
-        tabindex="0"
         [attr.aria-pressed]="phase.key === selectedPhase()"
         (click)="selectPhase(phase.key)"
-        (keydown.enter)="selectPhase(phase.key)"
-        (keydown.space)="$event.preventDefault(); selectPhase(phase.key)"
+        (keydown.arrowright)="stepPhase(1, $event)" (keydown.arrowleft)="stepPhase(-1, $event)"
       >
         <div class="funnel__block-top">
           <span class="funnel__num" [class.funnel__num--active]="phase.key === selectedPhase()">{{ phase.num }}</span>
           <span class="funnel__label">{{ phase.label }}</span>
         </div>
         <div class="serif funnel__count" [appCountUp]="phase.count" [countUpDurationMs]="900"></div>
-      </div>
+      </button>
       @if (!last) {
         <div class="funnel__arrow">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(21,26,34,0.2)" stroke-width="2.4"><path d="M9 6l6 6-6 6" /></svg>
         </div>
       }
     }
-  </div>
+  </nav>
 
   <div class="card table-card">
     <div class="table-card__header">
@@ -42,9 +39,9 @@
     } @else if (candidatesState.error()) {
       <app-error-state kind="error" message="Não foi possível carregar os candidatos desta fase."></app-error-state>
     } @else {
-      <table>
-        <thead>
-          <tr>
+      <table class="responsive-table" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
             <th class="col-candidate">Candidato</th>
             <th>Experiência</th>
             <th>Localização</th>
@@ -53,10 +50,10 @@
             <th class="col-action">Ação</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           @for (c of candidateViews; track c.id) {
-            <tr>
-              <td>
+            <tr role="row">
+              <td role="cell" data-label="Candidato">
                 <div class="candidate-cell">
                   <div class="avatar" [style.background]="c.avatarBg" [style.color]="c.avatarColor">{{ c.initials }}</div>
                   <div class="candidate-cell__info">
@@ -65,22 +62,22 @@
                   </div>
                 </div>
               </td>
-              <td><span class="cell-text">{{ c.experience }}</span></td>
-              <td><span class="cell-text">{{ c.location }}</span></td>
-              <td>
+              <td role="cell" data-label="Experiência"><span class="cell-text">{{ c.experience }}</span></td>
+              <td role="cell" data-label="Localização"><span class="cell-text">{{ c.location }}</span></td>
+              <td role="cell" data-label="Match IA">
                 <div class="ring" [style]="c.ringStyle">
                   <div class="ring__hole">
                     <span>{{ c.pctLabel }}</span>
                   </div>
                 </div>
               </td>
-              <td><span class="status-pill" [style.color]="c.statusColor" [style.background]="c.statusBg">{{ c.status }}</span></td>
-              <td class="col-action">
+              <td role="cell" data-label="Status"><span class="status-pill" [style.color]="c.statusColor" [style.background]="c.statusBg">{{ c.status }}</span></td>
+              <td role="cell" data-label="Ação" class="col-action">
                 <a [routerLink]="['/campanhas', campaignId(), 'candidatos', c.id]" class="btn-ghost view-btn">Ver perfil</a>
               </td>
             </tr>
           } @empty {
-            <tr>
+            <tr role="row">
               <td colspan="6"><p class="empty-row">Nenhum candidato nesta fase ainda.</p></td>
             </tr>
           }

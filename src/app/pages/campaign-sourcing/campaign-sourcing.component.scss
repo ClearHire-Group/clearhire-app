@@ -260,3 +260,27 @@
   color: #3A4A2E;
   margin: 4px 0;
 }
+
+@media (max-width: 767px) {
+  .intro-card,
+  .tool-panel,
+  .prospects-card {
+    padding: 20px;
+  }
+  .prospect-row,
+  .source-row,
+  .lead-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .prospect-info,
+  .lead-info {
+    min-width: 0;
+  }
+  .prospect-row__action {
+    margin-left: 0;
+  }
+  .tool-card {
+    padding: 14px;
+  }
+}

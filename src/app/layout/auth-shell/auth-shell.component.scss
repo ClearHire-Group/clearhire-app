@@ -167,3 +167,23 @@
     padding: 28px 22px;
   }
 }
+
+.auth-shell {
+  min-height: 100dvh;
+}
+.auth-shell__content {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .auth-shell__content {
+    padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  }
+  .auth-shell__card {
+    padding: 28px 22px;
+  }
+}
+@media (max-height: 650px) {
+  .auth-shell__content {
+    align-items: flex-start;
+  }
+}

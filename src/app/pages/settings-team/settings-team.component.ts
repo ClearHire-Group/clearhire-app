@@ -1,3 +1,4 @@
+import { DialogDirective } from '../../shared/dialog.directive';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { toObservable } from '@angular/core/rxjs-interop';
@@ -24,7 +25,7 @@ const ROLE_LABELS: Record<UserRole, string> = {
 @Component({
   selector: 'app-settings-team',
   standalone: true,
-  imports: [CommonModule, PageTabsComponent, ErrorStateComponent, CopyLinkButtonComponent],
+  imports: [DialogDirective, CommonModule, PageTabsComponent, ErrorStateComponent, CopyLinkButtonComponent],
   templateUrl: './settings-team.component.html',
   styleUrl: './settings-team.component.scss',
 })
@@ -32,7 +33,6 @@ export class SettingsTeamComponent {
   readonly subTabs: SubTab[] = [
     { label: 'Perfil da Empresa', route: ['/configuracoes'], exact: true },
     { label: 'Equipe', route: ['/configuracoes/equipe'], exact: true },
-    { label: 'Integrações', disabled: true },
   ];
 
   readonly statusLabels = STATUS_LABELS;

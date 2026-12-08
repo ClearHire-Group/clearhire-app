@@ -1,3 +1,4 @@
+import { DialogDirective } from '../../shared/dialog.directive';
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
@@ -16,7 +17,7 @@ import { CampaignContextService } from '../../core/campaign-context';
 @Component({
   selector: 'app-campaign-detail',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, PageTabsComponent, CopyLinkButtonComponent, ErrorStateComponent],
+  imports: [DialogDirective, CommonModule, RouterOutlet, PageTabsComponent, CopyLinkButtonComponent, ErrorStateComponent],
   providers: [CampaignContextService],
   templateUrl: './campaign-detail.component.html',
   styleUrl: './campaign-detail.component.scss',

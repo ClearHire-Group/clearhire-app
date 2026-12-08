@@ -2,11 +2,12 @@
   <button
     type="button"
     class="info-tooltip__trigger"
+    [class.info-tooltip__trigger--label]="triggerText !== '?'"
     [attr.aria-label]="label"
     aria-haspopup="true"
     [attr.aria-expanded]="isOpen()"
     (click)="toggle()"
-  >?</button>
+  >{{ triggerText }}</button>
 
   @if (isOpen()) {
     <div class="info-tooltip__panel" role="tooltip">

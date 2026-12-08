@@ -4,11 +4,14 @@
   margin-bottom: 32px;
 }
 .funnel__block {
+  min-width: 0;
+  font-family: inherit;
+  text-align: left;
   flex: 1;
   padding: 20px 18px;
   border-radius: 12px;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: background-color 120ms ease, border-color 120ms ease;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -194,4 +197,39 @@ tr:last-child td {
   padding: 30px 0;
   font-size: 13.5px;
   color: rgba(21, 26, 34, 0.5);
+}
+
+@media (max-width: 1023px) {
+  .funnel {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .funnel__block {
+    flex: 0 0 156px;
+    padding: 14px;
+    gap: 10px;
+    scroll-snap-align: nearest;
+    border-width: 1.5px;
+  }
+  .funnel__arrow {
+    display: none;
+  }
+  .funnel__count {
+    font-size: 26px;
+  }
+  .funnel__label {
+    line-height: 1.4;
+  }
+  .table-card__header,
+  .table-card__title {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .table-card__header {
+    align-items: flex-start;
+  }
 }
