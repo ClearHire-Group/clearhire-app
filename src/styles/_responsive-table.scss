@@ -1,0 +1,114 @@
+// One DOM for both presentations. Explicit table roles retain semantics when CSS changes display.
+@mixin cards {
+  @media screen and (max-width: 1023px) {
+    .responsive-table {
+      display: block;
+      min-width: 0;
+      width: 100%;
+      thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      tbody {
+        display: grid;
+        gap: 14px;
+      }
+      tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        padding: 18px;
+        border: 1px solid var(--color-border-strong);
+        border-radius: 10px;
+        background: var(--color-card);
+      }
+      td {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        overflow-wrap: anywhere;
+      }
+      td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.4;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--color-text-muted);
+        margin-bottom: 5px;
+      }
+      td:first-child,
+      td.col-action,
+      td[colspan],
+      .load-more-row td {
+        grid-column: 1 / -1;
+      }
+      td:first-child::before,
+      td.col-action::before,
+      td[colspan]::before {
+        display: none;
+      }
+      td.col-action {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--color-border);
+      }
+      td.col-action > :is(a, button) {
+        flex: 1;
+        text-align: center;
+      }
+      .candidate-cell__info,
+      .talent-cell__info {
+        min-width: 0;
+      }
+      .candidate-cell__email {
+        overflow-wrap: anywhere;
+      }
+      .badge,
+      .status-pill,
+      .phase-pill {
+        white-space: normal;
+      }
+      .skill-tags {
+        flex-wrap: wrap;
+      }
+      .load-more-row {
+        display: block;
+        padding: 0;
+        border: 0;
+      }
+    }
+    .table-card {
+      overflow: visible;
+      padding: 16px;
+    }
+    .mobile-sort {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .mobile-sort label {
+      flex: 1;
+      min-width: 140px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .mobile-sort select {
+      display: block;
+      margin-top: 6px;
+    }
+  }
+}

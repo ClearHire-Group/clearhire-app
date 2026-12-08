@@ -12,6 +12,7 @@ import { CommonModule } from '@angular/common';
 export class InfoTooltipComponent {
   @Input() label = 'Mais informações';
   @Input() heading = '';
+  @Input() triggerText = '?';
 
   private elementRef = inject(ElementRef<HTMLElement>);
   readonly isOpen = signal(false);

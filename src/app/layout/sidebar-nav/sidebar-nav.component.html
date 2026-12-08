@@ -1,5 +1,11 @@
-<aside class="sidebar" [class.sidebar--collapsed]="collapsed()">
-  <a routerLink="/dashboard" class="sidebar__brand">
+@if (navigation.mobile() && navigation.open()) {
+  <button type="button" class="sidebar-backdrop" data-dialog-backdrop aria-label="Fechar menu de navegação" tabindex="-1" (click)="navigation.close()"></button>
+}
+<aside class="sidebar" id="primary-navigation" aria-label="Navegação do Clearhire" tabindex="-1"
+  [class.sidebar--collapsed]="collapsed()" [class.sidebar--open]="navigation.open()"
+  [attr.inert]="navigation.mobile() && !navigation.open() ? '' : null"
+  [appDialog]="navigation.mobile() && navigation.open()" (keydown.escape)="navigation.close()">
+  <a routerLink="/dashboard" class="sidebar__brand" aria-label="Clearhire — Dashboard">
     <svg width="30" height="30" viewBox="0 0 360 360" class="sidebar__mark">
       <circle cx="180" cy="180" r="180" fill="#151A22" />
       <polygon points="180,92 240,152 180,268 120,152" fill="#F0F0E6" />
@@ -11,12 +17,16 @@
     }
   </a>
 
-  <nav class="sidebar__nav">
+  @if (navigation.mobile()) {
+    <button type="button" class="sidebar__close" aria-label="Fechar menu" (click)="navigation.close()">✕</button>
+  }
+  <nav class="sidebar__nav" aria-label="Principal">
     <div class="sidebar__group">
       <a
         routerLink="/dashboard"
         class="sidebar__item"
         [class.active]="activeSection() === 'dashboard'"
+        [attr.aria-current]="collapsed() && activeSection() === 'dashboard' ? 'page' : null"
         [title]="collapsed() ? 'Dashboard' : null"
       >
         <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -25,17 +35,20 @@
         </svg>
         @if (!collapsed()) {
           <span class="sidebar__label">Dashboard</span>
-          <button type="button" class="sidebar__chevron" [class.sidebar__chevron--open]="isExpanded('dashboard')" (click)="toggleGroup('dashboard', $event)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-          </button>
+
         }
       </a>
       @if (!collapsed()) {
-        <div class="sidebar__submenu-wrap" [class.sidebar__submenu-wrap--open]="isExpanded('dashboard')">
+        <button type="button" class="sidebar__chevron" aria-label="Expandir ou recolher Dashboard" [attr.aria-expanded]="isExpanded('dashboard')" [class.sidebar__chevron--open]="isExpanded('dashboard')" (click)="toggleGroup('dashboard', $event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      }
+      @if (!collapsed()) {
+        <div class="sidebar__submenu-wrap" [class.sidebar__submenu-wrap--open]="isExpanded('dashboard')" [attr.inert]="!isExpanded('dashboard') ? '' : null">
           <div class="sidebar__submenu-clip">
             <div class="sidebar__submenu">
-              <a routerLink="/dashboard" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" class="sidebar__subitem">Visão Geral</a>
-              <a routerLink="/dashboard/atividade" routerLinkActive="active" class="sidebar__subitem">Atividade</a>
+              <a routerLink="/dashboard" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" ariaCurrentWhenActive="page" class="sidebar__subitem">Visão Geral</a>
+              <a routerLink="/dashboard/atividade" routerLinkActive="active" ariaCurrentWhenActive="page" class="sidebar__subitem">Atividade</a>
             </div>
           </div>
         </div>
@@ -46,7 +59,8 @@
       routerLink="/campanhas"
       class="sidebar__item"
       [class.active]="activeSection() === 'campanhas'"
-      [title]="collapsed() ? 'Campanhas' : null"
+      [attr.aria-current]="activeSection() === 'campanhas' ? 'page' : null"
+        [title]="collapsed() ? 'Campanhas' : null"
     >
       <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="7" width="18" height="12" rx="2" /><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" /><path d="M3 12h18" />
@@ -61,6 +75,7 @@
         routerLink="/banco-de-talentos"
         class="sidebar__item"
         [class.active]="activeSection() === 'banco-de-talentos'"
+        [attr.aria-current]="collapsed() && activeSection() === 'banco-de-talentos' ? 'page' : null"
         [title]="collapsed() ? 'Banco de Talentos' : null"
       >
         <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -68,17 +83,20 @@
         </svg>
         @if (!collapsed()) {
           <span class="sidebar__label">Banco de Talentos</span>
-          <button type="button" class="sidebar__chevron" [class.sidebar__chevron--open]="isExpanded('banco-de-talentos')" (click)="toggleGroup('banco-de-talentos', $event)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-          </button>
+
         }
       </a>
       @if (!collapsed()) {
-        <div class="sidebar__submenu-wrap" [class.sidebar__submenu-wrap--open]="isExpanded('banco-de-talentos')">
+        <button type="button" class="sidebar__chevron" aria-label="Expandir ou recolher Banco de Talentos" [attr.aria-expanded]="isExpanded('banco-de-talentos')" [class.sidebar__chevron--open]="isExpanded('banco-de-talentos')" (click)="toggleGroup('banco-de-talentos', $event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      }
+      @if (!collapsed()) {
+        <div class="sidebar__submenu-wrap" [class.sidebar__submenu-wrap--open]="isExpanded('banco-de-talentos')" [attr.inert]="!isExpanded('banco-de-talentos') ? '' : null">
           <div class="sidebar__submenu-clip">
             <div class="sidebar__submenu">
-              <a routerLink="/banco-de-talentos" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" class="sidebar__subitem">Talentos</a>
-              <a routerLink="/banco-de-talentos" [queryParams]="{ view: 'cobertura' }" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" class="sidebar__subitem">Mapa de Cobertura</a>
+              <a routerLink="/banco-de-talentos" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" ariaCurrentWhenActive="page" class="sidebar__subitem">Talentos</a>
+              <a routerLink="/banco-de-talentos" [queryParams]="{ view: 'cobertura' }" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" ariaCurrentWhenActive="page" class="sidebar__subitem">Mapa de Cobertura</a>
             </div>
           </div>
         </div>
@@ -89,7 +107,8 @@
       routerLink="/relatorios"
       class="sidebar__item"
       [class.active]="activeSection() === 'relatorios'"
-      [title]="collapsed() ? 'Relatórios' : null"
+      [attr.aria-current]="activeSection() === 'relatorios' ? 'page' : null"
+        [title]="collapsed() ? 'Relatórios' : null"
     >
       <svg class="sidebar__icon" viewBox="0 0 24 24" fill="currentColor" stroke="none">
         <rect x="4" y="11" width="4" height="9" rx="1" /><rect x="10" y="6" width="4" height="14" rx="1" /><rect x="16" y="14" width="4" height="6" rx="1" />
@@ -104,6 +123,7 @@
         routerLink="/configuracoes"
         class="sidebar__item"
         [class.active]="activeSection() === 'configuracoes'"
+        [attr.aria-current]="collapsed() && activeSection() === 'configuracoes' ? 'page' : null"
         [title]="collapsed() ? 'Configurações' : null"
       >
         <svg class="sidebar__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
@@ -113,17 +133,20 @@
         </svg>
         @if (!collapsed()) {
           <span class="sidebar__label">Configurações</span>
-          <button type="button" class="sidebar__chevron" [class.sidebar__chevron--open]="isExpanded('configuracoes')" (click)="toggleGroup('configuracoes', $event)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-          </button>
+
         }
       </a>
       @if (!collapsed()) {
-        <div class="sidebar__submenu-wrap" [class.sidebar__submenu-wrap--open]="isExpanded('configuracoes')">
+        <button type="button" class="sidebar__chevron" aria-label="Expandir ou recolher Configurações" [attr.aria-expanded]="isExpanded('configuracoes')" [class.sidebar__chevron--open]="isExpanded('configuracoes')" (click)="toggleGroup('configuracoes', $event)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
+      }
+      @if (!collapsed()) {
+        <div class="sidebar__submenu-wrap" [class.sidebar__submenu-wrap--open]="isExpanded('configuracoes')" [attr.inert]="!isExpanded('configuracoes') ? '' : null">
           <div class="sidebar__submenu-clip">
             <div class="sidebar__submenu">
-              <a routerLink="/configuracoes" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" class="sidebar__subitem">Perfil da Empresa</a>
-              <a routerLink="/configuracoes/equipe" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" class="sidebar__subitem">Equipe</a>
+              <a routerLink="/configuracoes" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" ariaCurrentWhenActive="page" class="sidebar__subitem">Perfil da Empresa</a>
+              <a routerLink="/configuracoes/equipe" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" ariaCurrentWhenActive="page" class="sidebar__subitem">Equipe</a>
             </div>
           </div>
         </div>
@@ -131,7 +154,7 @@
     </div>
   </nav>
 
-  <button type="button" class="sidebar__collapse-btn" (click)="toggleCollapsed()">
+  <button type="button" class="sidebar__collapse-btn" [attr.aria-label]="collapsed() ? 'Expandir navegação' : 'Recolher navegação'" (click)="toggleCollapsed()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" [class.sidebar__collapse-icon--flipped]="collapsed()">
       <path d="M15 6l-6 6 6 6" />
     </svg>
