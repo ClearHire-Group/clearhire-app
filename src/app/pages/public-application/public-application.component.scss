@@ -250,6 +250,10 @@
 
   input {
     margin-top: 2px;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    accent-color: var(--color-accent);
   }
 }
 
@@ -275,4 +279,29 @@
   .field-block--narrow { flex: 1; }
   .job-card, .job-details, .form-card { padding: 20px; }
   .job-card h1 { overflow-wrap: anywhere; }
+}
+
+.public-app {
+  min-height: 100dvh;
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+@media (max-width: 767px) {
+  .field {
+    font-size: 16px;
+  }
+  .tab-switch__btn,
+  .mode-switch__btn {
+    padding: 12px 8px;
+    min-height: 44px;
+  }
+  input[type='file'] {
+    width: 100%;
+  }
+  .consent-row {
+    padding-block: 10px;
+    line-height: 1.6;
+  }
+  .mode-switch__btn {
+    min-width: 0;
+  }
 }

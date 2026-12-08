@@ -7,6 +7,17 @@
     </a>
     <nav class="site-nav" aria-label="Navegação principal"><a [href]="landingPath + '#produto'">Produto</a><a [href]="landingPath + '#como-funciona'">Como funciona</a><a [href]="landingPath + '#duvidas'">Dúvidas</a></nav>
     <div class="header-actions"><a [href]="appBase + '/login'">Entrar</a><a class="action action--small" [href]="appBase + '/registro'">Criar conta <span aria-hidden="true">↗</span></a></div>
+    <button type="button" id="landing-menu-trigger" class="mobile-menu-trigger" aria-controls="landing-mobile-menu" [attr.aria-expanded]="menuOpen()" aria-label="Menu de navegação" (click)="menuOpen.set(!menuOpen())">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+    </button>
+    @if (menuOpen()) {
+      <nav class="mobile-menu" id="landing-mobile-menu" aria-label="Navegação mobile">
+        <a [href]="landingPath + '#produto'" (click)="menuOpen.set(false)">Produto</a>
+        <a [href]="landingPath + '#como-funciona'" (click)="menuOpen.set(false)">Como funciona</a>
+        <a [href]="landingPath + '#duvidas'" (click)="menuOpen.set(false)">Dúvidas</a>
+        <a class="action" [href]="appBase + '/registro'">Criar conta ↗</a>
+      </nav>
+    }
   </header>
 
   <main id="conteudo" tabindex="-1">

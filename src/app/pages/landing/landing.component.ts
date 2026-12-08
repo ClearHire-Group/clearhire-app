@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy } from '@angular/core';
+import { Component, HostListener, inject, OnDestroy, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { LandingAiComponent } from './landing-ai.component';
@@ -14,6 +14,18 @@ import { appLinkBase } from '../../core/apex-host.guard';
   styleUrl: './landing.component.scss',
 })
 export class LandingComponent implements OnDestroy {
+  readonly menuOpen = signal(false);
+  @HostListener('document:keydown.escape')
+  closeMenu(): void {
+    if (!this.menuOpen()) return;
+    this.menuOpen.set(false);
+    this.document.getElementById('landing-menu-trigger')?.focus();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onOutsideClick(event: MouseEvent): void {
+    if (!(event.target as HTMLElement).closest('.site-header')) this.menuOpen.set(false);
+  }
   readonly currentYear = new Date().getFullYear();
   // Preserve same-origin links locally and the app subdomain on the marketing host.
   private readonly document = inject(DOCUMENT);
