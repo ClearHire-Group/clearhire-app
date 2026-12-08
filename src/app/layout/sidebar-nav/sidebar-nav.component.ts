@@ -1,4 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+import { NavigationService } from '../navigation.service';
+import { DialogDirective } from '../../shared/dialog.directive';
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -34,12 +36,13 @@ function readStoredCollapsed(): boolean {
 @Component({
   selector: 'app-sidebar-nav',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, RouterLinkActive, DialogDirective],
   templateUrl: './sidebar-nav.component.html',
   styleUrl: './sidebar-nav.component.scss',
 })
 export class SidebarNavComponent {
   private router = inject(Router);
+  readonly navigation = inject(NavigationService);
 
   readonly activeSection = toSignal(
     this.router.events.pipe(
@@ -49,14 +52,15 @@ export class SidebarNavComponent {
     { initialValue: sectionForUrl(this.router.url) },
   );
 
-  readonly collapsed = signal(readStoredCollapsed());
+  private readonly desktopCollapsed = signal(readStoredCollapsed());
+  readonly collapsed = computed(() => !this.navigation.mobile() && this.desktopCollapsed());
 
   /** Sections whose submenu is expanded — both open by default. */
   private expandedGroups = signal<ReadonlySet<PrimarySection>>(new Set(['dashboard', 'banco-de-talentos', 'configuracoes']));
 
   toggleCollapsed(): void {
     const next = !this.collapsed();
-    this.collapsed.set(next);
+    this.desktopCollapsed.set(next);
     try {
       localStorage.setItem(COLLAPSED_STORAGE_KEY, next ? '1' : '0');
     } catch {

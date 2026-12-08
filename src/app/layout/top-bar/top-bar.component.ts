@@ -8,6 +8,7 @@ import { DataApi } from '../../core/data-api';
 import { toLoadable } from '../../core/loadable';
 import { Notification } from '../../core/models';
 import { NotificationsPanelComponent } from '../notifications-panel/notifications-panel.component';
+import { NavigationService } from '../navigation.service';
 
 /** Slim, fully generic bar above the routed content — search, notifications, avatar. No page-specific inputs. */
 @Component({
@@ -18,6 +19,7 @@ import { NotificationsPanelComponent } from '../notifications-panel/notification
   styleUrl: './top-bar.component.scss',
 })
 export class TopBarComponent {
+  readonly navigation = inject(NavigationService);
   private api = inject(DataApi);
   private auth = inject(AuthService);
   private router = inject(Router);
