@@ -1,3 +1,4 @@
+import { DialogDirective } from '../../shared/dialog.directive';
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -45,7 +46,7 @@ const GLOBAL_STATE_LABELS: Record<GlobalState, string> = {
 @Component({
   selector: 'app-candidate-profile',
   standalone: true,
-  imports: [CommonModule, RouterLink, PageTabsComponent, ErrorStateComponent, CountUpDirective],
+  imports: [DialogDirective, CommonModule, RouterLink, PageTabsComponent, ErrorStateComponent, CountUpDirective],
   templateUrl: './candidate-profile.component.html',
   styleUrl: './candidate-profile.component.scss',
 })

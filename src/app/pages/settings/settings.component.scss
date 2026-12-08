@@ -135,3 +135,16 @@ h1 {
   color: var(--color-success);
   margin-right: auto;
 }
+
+@media (max-width: 767px) {
+  .panel {
+    padding: 20px;
+  }
+  .submit-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .submit-row > button {
+    flex: 1;
+  }
+}

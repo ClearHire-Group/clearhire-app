@@ -1,3 +1,5 @@
+import { ResponsiveTableDirective } from '../../shared/responsive-table.directive';
+import { DialogDirective } from '../../shared/dialog.directive';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
@@ -58,7 +60,7 @@ function computeSeniorityRank(label: string): number | null {
 @Component({
   selector: 'app-talent-bank',
   standalone: true,
-  imports: [CommonModule, RouterLink, PageTabsComponent, InfoTooltipComponent, ErrorStateComponent, InViewDirective, CountUpDirective],
+  imports: [ResponsiveTableDirective, DialogDirective, CommonModule, RouterLink, PageTabsComponent, InfoTooltipComponent, ErrorStateComponent, InViewDirective, CountUpDirective],
   templateUrl: './talent-bank.component.html',
   styleUrl: './talent-bank.component.scss',
 })
@@ -146,6 +148,8 @@ export class TalentBankComponent {
     if (chosen && (chosen.key !== 'match' || this.hasActiveQuery())) return chosen;
     return this.hasActiveQuery() ? { key: 'match', dir: 'desc' } : null;
   });
+
+  readonly sortKeys = SORT_KEYS;
 
   readonly specs: Record<SortKey, SortSpec<TalentMatchView>> = {
     nome: { label: 'Nome', first: 'asc', value: (t) => t.name },

@@ -1,3 +1,4 @@
+import { ResponsiveTableDirective } from '../../shared/responsive-table.directive';
 import { Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -61,7 +62,7 @@ interface Row extends CandidateView {
 @Component({
   selector: 'app-campaign-candidates',
   standalone: true,
-  imports: [CommonModule, RouterLink, ErrorStateComponent, InViewDirective],
+  imports: [ResponsiveTableDirective, CommonModule, RouterLink, ErrorStateComponent, InViewDirective],
   templateUrl: './campaign-candidates.component.html',
   styleUrl: './campaign-candidates.component.scss',
 })
@@ -93,6 +94,8 @@ export class CampaignCandidatesComponent {
     (this.campaignState.data()?.phases ?? []).forEach((p, i) => positions.set(p.key, i));
     return positions;
   });
+
+  readonly sortKeys = SORT_KEYS;
 
   readonly specs: Record<SortKey, SortSpec<Row>> = {
     nome: { label: 'Nome', first: 'asc', value: (r) => r.name },
