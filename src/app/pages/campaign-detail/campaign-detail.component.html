@@ -31,7 +31,7 @@
   </div>
 
   @if (publicLinkModalOpen()) {
-    <div class="modal-backdrop" tabindex="-1" (click)="$event.target === $event.currentTarget ? closePublicLinkModal() : undefined" (keydown.escape)="closePublicLinkModal()">
+    <div class="modal-backdrop" appDialog tabindex="-1" (click)="$event.target === $event.currentTarget ? closePublicLinkModal() : undefined" (keydown.escape)="closePublicLinkModal()">
       <div class="card modal-card">
         <h2 class="serif">Link de candidatura pública</h2>
         <p class="muted modal-intro">

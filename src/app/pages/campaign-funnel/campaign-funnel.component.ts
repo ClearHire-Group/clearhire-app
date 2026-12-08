@@ -1,4 +1,4 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, ElementRef, afterRenderEffect, effect, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { toObservable } from '@angular/core/rxjs-interop';
@@ -41,6 +41,15 @@ export class CampaignFunnelComponent {
   private lastSeenCampaignId: string | null = null;
 
   constructor() {
+    const host: HTMLElement = inject(ElementRef).nativeElement;
+    afterRenderEffect(() => {
+      this.selectedPhase();
+      const rail = host.querySelector<HTMLElement>('.funnel');
+      const active = rail?.querySelector<HTMLElement>('[aria-pressed="true"]');
+      if (rail && active && rail.scrollWidth > rail.clientWidth) {
+        rail.scrollLeft += active.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - active.offsetWidth) / 2;
+      }
+    });
     effect(() => {
       const campaign = this.campaignState.data();
       if (campaign && campaign.id !== this.lastSeenCampaignId) {
@@ -52,6 +61,17 @@ export class CampaignFunnelComponent {
 
   selectPhase(key: PhaseKey): void {
     this.selectedPhase.set(key);
+  }
+
+  stepPhase(direction: number, event: Event): void {
+    const rail = (event.currentTarget as HTMLElement).parentElement;
+    const phases = this.campaignState.data()?.phases ?? [];
+    const current = phases.findIndex(phase => phase.key === this.selectedPhase());
+    const next = Math.max(0, Math.min(phases.length - 1, current + direction));
+    if (!phases[next]) return;
+    event.preventDefault();
+    this.selectPhase(phases[next].key);
+    rail?.querySelectorAll<HTMLButtonElement>('button')[next]?.focus({ preventScroll: true });
   }
 
   get activePhaseLabel(): string {

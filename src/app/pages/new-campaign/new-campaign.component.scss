@@ -304,3 +304,32 @@ h1 {
   justify-content: flex-end;
   gap: 10px;
 }
+
+.form-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 767px) {
+  .step {
+    padding: 20px;
+  }
+  .form-row,
+  .modules {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .step__hint {
+    margin-left: 0;
+  }
+  .submit-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .submit-row > button {
+    flex: 1 1 150px;
+  }
+  .reverse-match__row {
+    flex-wrap: wrap;
+  }
+  .reverse-match__info {
+    min-width: 0;
+  }
+}

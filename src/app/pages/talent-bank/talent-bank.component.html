@@ -15,7 +15,7 @@
           <div class="search">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="rgba(21,26,34,0.4)" stroke-width="2"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
             <input
-              type="text"
+              type="search" aria-label="Buscar talentos"
               placeholder="Ex.: consultor SAP FI, varejo, híbrido em SP, disponível em 3 meses…"
               maxlength="500"
               [value]="searchTerm()"
@@ -30,7 +30,7 @@
           <button type="button" class="btn-ghost new-talent-btn" (click)="openManualForm()">+ Novo talento</button>
         </div>
 
-        <div class="chip-row">
+        <details class="talent-filters"><summary>Filtros de consentimento e origem</summary><div class="chip-row">
           <span class="chip-group-label">Consentimento</span>
           <button type="button" class="chip-filter" [class.active]="consentFilter() === 'todos'" (click)="setConsentFilter('todos')">Todos</button>
           <button type="button" class="chip-filter" [class.active]="consentFilter() === 'consentido'" (click)="setConsentFilter('consentido')">{{ consentStateLabels.consentido }}</button>
@@ -45,6 +45,7 @@
           <button type="button" class="chip-filter" [class.active]="originFilter() === 'indicacao'" (click)="setOriginFilter('indicacao')">Indicação</button>
         </div>
 
+        </details>
         <div class="result-row">
           @if (hasActiveQuery()) {
             <p class="result-label">{{ resultLabel() }}</p>
@@ -53,34 +54,45 @@
         </div>
       </div>
 
+      <div class="table-help"><app-info-tooltip triggerText="Sobre o perfil" label="O que significa a coluna Perfil" heading="Dois selos, dois sinais diferentes">
+                    <p><strong>Completude</strong> — quantos campos do cadastro estão de fato preenchidos (skills, pretensão salarial, disponibilidade…). Não diz nada sobre quão bem a pessoa foi avaliada.</p>
+                    <p><strong>Atualização</strong> — há quanto tempo os dados foram atualizados. Muito tempo sem revisão, o selo avisa que os dados podem estar desatualizados.</p>
+                  </app-info-tooltip>
+<app-info-tooltip triggerText="Consentimento" label="O que significa a coluna Consentimento" heading="Base legal para usar este perfil">
+                    <p><strong>Consentido</strong> — a pessoa autorizou explicitamente o uso dos dados.</p>
+                    <p><strong>Notificado</strong> — já sabe que está no banco, mas ainda não deu consentimento formal.</p>
+                    <p><strong>Não notificado</strong> — ainda não teve o primeiro contato real.</p>
+                    <p><strong>Exclusão solicitada</strong> — pediu para saír; fica bloqueada para qualquer busca ou recomendação.</p>
+                  </app-info-tooltip></div>
       <div class="card table-card">
         @if (talentsState.loading()) {
           <p class="state-message"><span class="state-spinner"></span> Carregando talentos…</p>
         } @else if (talentsState.error()) {
           <app-error-state kind="error" message="Não foi possível carregar o banco de talentos."></app-error-state>
         } @else {
-          <table>
-            <thead>
-              <tr>
+          <div class="mobile-sort">
+            <label>Ordenar por
+              <select class="field" aria-label="Ordenar por" [value]="sort()?.key || ''" (change)="sortBy($any($event.target).value)">
+                <option value="" disabled>Entrada no banco</option>
+                @for (key of sortKeys; track key) {
+                  @if (key !== 'match' || hasActiveQuery()) { <option [value]="key">{{ specs[key].label }}</option> }
+                }
+              </select>
+            </label>
+            <button type="button" class="btn-ghost" (click)="sortBy(sort()?.key || 'nome')" [disabled]="!sort()" aria-label="Inverter ordem">↕ Ordem</button>
+          </div>
+      <table class="responsive-table" appResponsiveTable role="table">
+            <thead role="rowgroup">
+              <tr role="row">
                 <th class="col-talent" [attr.aria-sort]="ariaSort('nome')"><button type="button" class="th-sort" (click)="sortBy('nome')">Talento<span class="th-sort__icon" aria-hidden="true"></span></button></th>
                 <th [attr.aria-sort]="ariaSort('local')"><button type="button" class="th-sort" (click)="sortBy('local')">Localização<span class="th-sort__icon" aria-hidden="true"></span></button></th>
                 <th [attr.aria-sort]="ariaSort('skills')"><button type="button" class="th-sort" (click)="sortBy('skills')">Skills<span class="th-sort__icon" aria-hidden="true"></span></button></th>
                 <th [attr.aria-sort]="ariaSort('senioridade')"><button type="button" class="th-sort" (click)="sortBy('senioridade')">Senioridade / Modalidade<span class="th-sort__icon" aria-hidden="true"></span></button></th>
                 <th [attr.aria-sort]="ariaSort('perfil')">
                   <button type="button" class="th-sort" (click)="sortBy('perfil')">Perfil<span class="th-sort__icon" aria-hidden="true"></span></button>
-                  <app-info-tooltip label="O que significa a coluna Perfil" heading="Dois selos, dois sinais diferentes">
-                    <p><strong>Completude</strong> — quantos campos do cadastro estão de fato preenchidos (skills, pretensão salarial, disponibilidade…). Não diz nada sobre quão bem a pessoa foi avaliada.</p>
-                    <p><strong>Atualização</strong> — há quanto tempo os dados foram atualizados. Muito tempo sem revisão, o selo avisa que os dados podem estar desatualizados.</p>
-                  </app-info-tooltip>
                 </th>
                 <th [attr.aria-sort]="ariaSort('consentimento')">
                   <button type="button" class="th-sort" (click)="sortBy('consentimento')">Consentimento<span class="th-sort__icon" aria-hidden="true"></span></button>
-                  <app-info-tooltip label="O que significa a coluna Consentimento" heading="Base legal para usar este perfil">
-                    <p><strong>Consentido</strong> — a pessoa autorizou explicitamente o uso dos dados.</p>
-                    <p><strong>Notificado</strong> — já sabe que está no banco, mas ainda não deu consentimento formal.</p>
-                    <p><strong>Não notificado</strong> — ainda não teve o primeiro contato real.</p>
-                    <p><strong>Exclusão solicitada</strong> — pediu para saír; fica bloqueada para qualquer busca ou recomendação.</p>
-                  </app-info-tooltip>
                 </th>
                 @if (hasActiveQuery()) {
                   <th [attr.aria-sort]="ariaSort('match')"><button type="button" class="th-sort" (click)="sortBy('match')">Match<span class="th-sort__icon" aria-hidden="true"></span></button></th>
@@ -88,10 +100,10 @@
                 <th class="col-action">Ação</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               @for (t of visibleRows(); track t.id) {
-                <tr>
-                  <td>
+                <tr role="row">
+                  <td role="cell" data-label="Talento">
                     <div class="talent-cell">
                       <div class="avatar" [style.background]="t.avatarBg" [style.color]="t.avatarColor">{{ t.initials }}</div>
                       <div class="talent-cell__info">
@@ -99,8 +111,8 @@
                       </div>
                     </div>
                   </td>
-                  <td><span class="cell-text" [class.dim]="t.location === 'A confirmar'">{{ t.location }}</span></td>
-                  <td>
+                  <td role="cell" data-label="Localização"><span class="cell-text" [class.dim]="t.location === 'A confirmar'">{{ t.location }}</span></td>
+                  <td role="cell" data-label="Skills">
                     <div class="skill-tags">
                       @for (s of t.skills.slice(0, 3); track s.term) {
                         <span class="skill-tag">{{ s.term }}</span>
@@ -109,16 +121,16 @@
                       }
                     </div>
                   </td>
-                  <td><span class="cell-text">{{ t.seniority }} · {{ t.modality }}</span></td>
-                  <td>
+                  <td role="cell" data-label="Senioridade / Modalidade"><span class="cell-text">{{ t.seniority }} · {{ t.modality }}</span></td>
+                  <td role="cell" data-label="Perfil">
                     <div class="profile-cell">
                       <span class="badge" [style.color]="t.completenessColor" [style.background]="t.completenessBg">{{ t.completenessLabel }}</span>
                       <span class="badge badge--freshness" [style.color]="t.freshnessColor" [style.background]="t.freshnessBg">{{ t.freshnessLabel }}</span>
                     </div>
                   </td>
-                  <td><span class="badge" [style.color]="t.consentColor" [style.background]="t.consentBg">{{ t.consentLabel }}</span></td>
+                  <td role="cell" data-label="Consentimento"><span class="badge" [style.color]="t.consentColor" [style.background]="t.consentBg">{{ t.consentLabel }}</span></td>
                   @if (hasActiveQuery()) {
-                    <td>
+                    <td role="cell" data-label="Match">
                       <div class="match-cell">
                         <div class="ring" [style]="t.ringStyle">
                           <div class="ring__hole"><span>{{ t.pctLabel }}</span></div>
@@ -127,13 +139,13 @@
                       </div>
                     </td>
                   }
-                  <td class="col-action">
+                  <td role="cell" data-label="Ação" class="col-action">
                     <button type="button" class="btn-ghost similar-btn" (click)="findSimilar(t)">Encontrar parecidos</button>
                     <a [routerLink]="['/banco-de-talentos', t.id]" class="btn-ghost view-btn">Ver perfil</a>
                   </td>
                 </tr>
               } @empty {
-                <tr>
+                <tr role="row">
                   <td [attr.colspan]="hasActiveQuery() ? 8 : 7">
                     <p class="empty-row">Nenhum talento encontrado com esses filtros.</p>
                   </td>
@@ -182,7 +194,7 @@
   </div>
 
   @if (showManualForm()) {
-    <div class="modal-backdrop" tabindex="-1" (click)="$event.target === $event.currentTarget ? closeManualForm() : undefined" (keydown.escape)="closeManualForm()">
+    <div class="modal-backdrop" appDialog tabindex="-1" (click)="$event.target === $event.currentTarget ? closeManualForm() : undefined" (keydown.escape)="closeManualForm()">
       <div class="card modal-card">
         <h2 class="serif">Novo talento</h2>
         <p class="muted modal-intro">Cadastro manual, fora de campanha — legítimo interesse até o primeiro contato real com a pessoa.</p>

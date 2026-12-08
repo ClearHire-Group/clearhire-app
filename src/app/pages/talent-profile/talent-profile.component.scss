@@ -256,3 +256,48 @@ section {
   border-radius: 100px;
   white-space: nowrap;
 }
+
+.columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.columns > *,
+.header__identity > div {
+  min-width: 0;
+}
+.header {
+  gap: 24px;
+}
+@media (max-width: 1100px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .header {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 767px) {
+  .data-card,
+  .history-card {
+    padding: 20px;
+  }
+  .header__identity {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .header__avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+  }
+  .fact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .campaign-match-card {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px;
+  }
+  .badge {
+    white-space: normal;
+  }
+}

@@ -136,3 +136,24 @@ h1 {
   padding: 10px 20px;
   white-space: nowrap;
 }
+
+@media (max-width: 767px) {
+  .panel {
+    padding: 20px;
+  }
+  .panel__header {
+    flex-wrap: wrap;
+  }
+  .invite-row {
+    flex-wrap: wrap;
+  }
+  .invite-row .field {
+    flex-basis: 100%;
+  }
+  .invite-row__btn {
+    width: 100%;
+  }
+  .team-table__actions {
+    flex-wrap: wrap;
+  }
+}

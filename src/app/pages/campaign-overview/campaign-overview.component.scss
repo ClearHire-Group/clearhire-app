@@ -261,3 +261,37 @@
 .shortcut-card__desc {
   font-size: 12.5px;
 }
+
+@media (max-width: 767px) {
+  .stat-row {
+    gap: 10px;
+  }
+  .stat-tile {
+    padding: 16px;
+  }
+  .stat-tile__label {
+    min-height: 28px;
+  }
+  .funnel-card,
+  .reverse-match-card {
+    padding: 20px;
+  }
+  .funnel-bar-row {
+    grid-template-columns: minmax(0, 1fr) 44px 48px;
+    gap: 8px;
+  }
+  .funnel-bar-row__label {
+    grid-column: 1 / -1;
+  }
+  .reverse-match__actions,
+  .reverse-match__row-main {
+    flex-wrap: wrap;
+  }
+  .reverse-match__info {
+    min-width: 0;
+    flex-basis: 140px;
+  }
+  .quick-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
