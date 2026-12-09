@@ -60,9 +60,9 @@
           <p class="state-message state-message--error">{{ resendError() }}</p>
         }
 
-        <table class="team-table">
-          <thead>
-            <tr>
+        <table class="responsive-table team-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
               <th>Nome</th>
               <th>E-mail</th>
               <th>Papel</th>
@@ -72,17 +72,17 @@
               }
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             @for (member of page.team; track member.id) {
-              <tr>
-                <td>{{ member.name || '—' }}</td>
-                <td>{{ member.email }}</td>
-                <td>{{ roleLabels[member.role] }}</td>
-                <td>
+              <tr role="row">
+                <td role="cell" data-label="Nome">{{ member.name || '—' }}</td>
+                <td role="cell" data-label="E-mail">{{ member.email }}</td>
+                <td role="cell" data-label="Papel">{{ roleLabels[member.role] }}</td>
+                <td role="cell" data-label="Status">
                   <span class="status-badge" [class]="'status-badge--' + member.status">{{ statusLabels[member.status] }}</span>
                 </td>
                 @if (isOwner()) {
-                  <td class="team-table__actions">
+                  <td role="cell" data-label="Ação" class="team-table__actions">
                     @if (member.status === 'active' && member.id !== page.me.id) {
                       <button
                         class="btn-ghost btn-ghost--small"
@@ -119,7 +119,7 @@
       </div>
 
       @if (confirmTarget(); as target) {
-        <div class="modal-backdrop" tabindex="-1" (click)="$event.target === $event.currentTarget ? closeDeactivateModal() : undefined" (keydown.escape)="closeDeactivateModal()">
+        <div class="modal-backdrop" appDialog tabindex="-1" (click)="$event.target === $event.currentTarget ? closeDeactivateModal() : undefined" (keydown.escape)="closeDeactivateModal()">
           <div class="card modal-card">
             <h2 class="serif">Desativar assento</h2>
             <p class="muted modal-intro">
@@ -160,7 +160,7 @@
       }
 
       @if (cancelInviteTarget(); as invite) {
-        <div class="modal-backdrop" tabindex="-1" (click)="$event.target === $event.currentTarget ? closeCancelInviteModal() : undefined" (keydown.escape)="closeCancelInviteModal()">
+        <div class="modal-backdrop" appDialog tabindex="-1" (click)="$event.target === $event.currentTarget ? closeCancelInviteModal() : undefined" (keydown.escape)="closeCancelInviteModal()">
           <div class="card modal-card">
             <h2 class="serif">Cancelar convite</h2>
             <p class="muted modal-intro">

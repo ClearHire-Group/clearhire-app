@@ -221,3 +221,25 @@ tr:last-child td {
 th {
   white-space: nowrap;
 }
+
+@media (max-width: 1023px) {
+  .table-card__header,
+  .table-card__title,
+  .table-card__tools {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .table-search {
+    width: 100%;
+  }
+  .table-search input {
+    width: 100%;
+    min-width: 0;
+  }
+  .phase-filters {
+    gap: 8px;
+  }
+  .phase-chip {
+    min-height: 44px;
+  }
+}

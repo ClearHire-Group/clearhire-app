@@ -1,3 +1,4 @@
+@use './styles/responsive-table' as responsive;
 /* ===== Clearhire design tokens ===== */
 :root {
   --color-bg: #151A22;
@@ -17,6 +18,7 @@
 
   --font-serif: 'Newsreader', Georgia, serif;
   --font-sans: 'Manrope', system-ui, sans-serif;
+  --page-gutter: clamp(16px, 3vw, 32px);
 }
 
 * {
@@ -69,7 +71,7 @@ a:hover {
 
 .btn-primary {
   background: var(--color-accent);
-  color: var(--color-bg);
+  color: var(--color-card);
   font-weight: 700;
   font-size: 13px;
   padding: 10px 18px;
@@ -79,7 +81,7 @@ a:hover {
   font-family: var(--font-sans);
 }
 .btn-primary:hover {
-  filter: brightness(1.08);
+  filter: brightness(0.95);
 }
 
 .btn-ghost {
@@ -186,14 +188,14 @@ textarea.field {
 .page-body {
   max-width: 1440px;
   margin: 0 auto;
-  padding: 36px 32px 64px;
+  padding: 36px var(--page-gutter) max(64px, env(safe-area-inset-bottom));
 }
 .page-body--narrow {
   max-width: 880px;
 }
 .page-body--profile {
   max-width: 1280px;
-  padding: 32px 32px 72px;
+  padding: 32px var(--page-gutter) max(72px, env(safe-area-inset-bottom));
 }
 
 .state-message {
@@ -234,13 +236,44 @@ textarea.field {
   width: 100%;
   max-width: 480px;
   padding: 28px;
-  max-height: 90vh;
+  max-height: calc(100dvh - 48px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 24px;
 
   h2 {
     font-size: 22px;
     margin-bottom: 6px;
   }
+}
+
+/* Shared interaction and fluid sizing rules; page-specific composition stays with the page. */
+button, a, input, select, textarea { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+input, select, textarea { min-width: 0; max-width: 100%; scroll-margin-block: 24px; }
+img { max-width: 100%; }
+.page-body, .card { min-width: 0; }
+.page-body :is(h1, h2, h3, p, .page-breadcrumb, .notice, .field-error) { overflow-wrap: anywhere; }
+.btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; }
+.mobile-sort { display: none; }
+.skip-link { position: fixed; left: 16px; top: -100px; z-index: 200; padding: 12px 18px; background: var(--color-card); color: var(--color-text); border-radius: 8px; }
+.skip-link:focus { top: 12px; }
+@media (max-width: 767px) {
+  .page-body { padding-top: 24px; padding-left: max(var(--page-gutter), env(safe-area-inset-left)); padding-right: max(var(--page-gutter), env(safe-area-inset-right)); }
+  .page-body :is(.header, .page-header, .header__title-row, .header__meta, .header__actions, .submit-row, .modal-actions) { flex-wrap: wrap; gap: 12px; }
+  .page-body :is(.header, .page-header) { row-gap: 18px; }
+  .page-body :is(.header__identity, .header__identity > div) { min-width: 0; }
+  .page-body .header__actions { width: 100%; flex-shrink: 1; }
+  .page-body .header__actions > :is(button, a) { flex: 1 1 130px; }
+  .page-body :is(.panel, .step, .data-card, .original-card, .ai-card, .history-card, .funnel-card, .reverse-match-card, .intro-card, .tool-panel, .prospects-card) { padding: 20px; }
+  .page-body :is(.field, input[type=search], .search input, .table-search input) { font-size: 16px; }
+  .modal-backdrop { padding: max(12px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom)); }
+  .modal-card { padding: 24px 20px; max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+  .modal-actions { flex-wrap: wrap; }
+  .modal-actions > button { flex: 1 1 110px; }
+}
+@media (max-width: 767px) and (max-height: 500px) {
+  .modal-backdrop { align-items: flex-start; }
 }
 .modal-intro {
   font-size: 13px;
@@ -399,4 +432,8 @@ th[aria-sort='ascending'] .th-sort__icon { opacity: 1; transform: rotate(180deg)
     box-shadow: none;
     break-inside: avoid;
   }
+}
+
+.page-body {
+  @include responsive.cards;
 }

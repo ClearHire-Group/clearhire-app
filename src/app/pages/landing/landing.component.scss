@@ -13,7 +13,21 @@ section[id] { scroll-margin-top: 24px; }
 .brand > span { white-space: nowrap; }
 .site-nav, .header-actions, .site-footer nav { display: flex; align-items: center; gap: 32px; font-size: 13px; font-weight: 600; }
 .header-actions { gap: 24px; }
-.action { display: inline-flex; justify-content: center; align-items: center; gap: 28px; min-height: 50px; padding: 12px 23px; border-radius: 8px; background: var(--action); color: white; font-size: 14px; font-weight: 700; transition: background .15s ease; }
+.action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  min-height: 50px;
+  padding: 12px 23px;
+  border-radius: 8px;
+  background: var(--action);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  transition: background .15s ease;
+
+}
 .action:hover { background: #873d29; color: white; }
 .action span { font-size: 19px; font-weight: 400; }
 .action--small { min-height: 44px; padding: 8px 16px; gap: 20px; font-size: 13px; }
@@ -110,4 +124,58 @@ h1 { font-size: 39px; }
 }
 @media (prefers-reduced-motion: reduce) {
 .action { transition: none; }
+}
+
+.mobile-menu-trigger,
+.mobile-menu {
+  display: none;
+}
+@media (max-width: 760px) {
+  .site-header {
+    position: relative;
+    gap: 8px;
+  }
+  .site-header .brand {
+    margin-right: auto;
+  }
+  .header-actions > .action {
+    display: none;
+  }
+  .header-actions > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 8px;
+  }
+  .mobile-menu-trigger {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--color-text);
+  }
+  .mobile-menu {
+    position: absolute;
+    top: calc(100% - 4px);
+    inset-inline: 0;
+    z-index: 20;
+    display: grid;
+    gap: 4px;
+    padding: 16px;
+    background: var(--color-card);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 12px;
+    box-shadow: 0 12px 24px rgb(21 26 34 / 10%);
+  }
+  .mobile-menu > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    font-size: 14px;
+  }
 }

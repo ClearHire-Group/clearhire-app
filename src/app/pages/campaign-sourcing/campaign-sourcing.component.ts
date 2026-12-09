@@ -1,3 +1,4 @@
+import { DialogDirective } from '../../shared/dialog.directive';
 import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -25,7 +26,7 @@ import { ManualTalentField, validateManualTalentInput } from '../../core/manual-
 @Component({
   selector: 'app-campaign-sourcing',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [DialogDirective, CommonModule, RouterLink],
   templateUrl: './campaign-sourcing.component.html',
   styleUrl: './campaign-sourcing.component.scss',
 })

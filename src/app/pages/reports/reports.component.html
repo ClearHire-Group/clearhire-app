@@ -117,9 +117,9 @@
       } @else if (performanceState.error()) {
         <app-error-state kind="error" message="Não foi possível carregar o desempenho das campanhas."></app-error-state>
       } @else {
-        <table>
-          <thead>
-            <tr>
+        <table class="responsive-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
               <th class="col-campaign">Campanha</th>
               <th>Status</th>
               <th>Fase atual</th>
@@ -128,21 +128,21 @@
               <th>Conversão</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             @for (row of performanceRows(); track row.campaignId; let i = $index) {
-              <tr>
-                <td>
+              <tr role="row">
+                <td role="cell" data-label="Campanha">
                   <a [routerLink]="['/campanhas', row.campaignId]" class="campaign-link">{{ row.campaignTitle }}</a>
                 </td>
-                <td>
+                <td role="cell" data-label="Status">
                   <span class="badge" [class.badge--accent]="row.status === 'ativa'" [class.badge--sand]="row.status === 'pausada'" [class.badge--success]="row.status === 'encerrada'">
                     {{ statusLabel(row.status) }}
                   </span>
                 </td>
-                <td><span class="cell-text">{{ row.currentPhaseLabel }}</span></td>
-                <td><span class="cell-text" [appCountUp]="row.totalCandidates" [countUpDurationMs]="800"></span></td>
-                <td><span class="cell-text" [appCountUp]="row.selectedCount" [countUpDurationMs]="800"></span></td>
-                <td>
+                <td role="cell" data-label="Fase atual"><span class="cell-text">{{ row.currentPhaseLabel }}</span></td>
+                <td role="cell" data-label="Candidatos"><span class="cell-text" [appCountUp]="row.totalCandidates" [countUpDurationMs]="800"></span></td>
+                <td role="cell" data-label="Selecionados"><span class="cell-text" [appCountUp]="row.selectedCount" [countUpDurationMs]="800"></span></td>
+                <td role="cell" data-label="Conversão">
                   <div class="conversion-cell">
                     <div class="conversion-track">
                       <div class="conversion-fill" [style.width.%]="row.barPct" [style.animation-delay.ms]="i * 55"></div>
@@ -152,7 +152,7 @@
                 </td>
               </tr>
             } @empty {
-              <tr>
+              <tr role="row">
                 <td colspan="6"><p class="empty-row">Nenhuma campanha para comparar ainda.</p></td>
               </tr>
             }

@@ -46,9 +46,17 @@
     } @else if (candidatesState.error()) {
       <app-error-state kind="error" message="Não foi possível carregar os candidatos desta campanha."></app-error-state>
     } @else {
-      <table>
-        <thead>
-          <tr>
+      <div class="mobile-sort">
+        <label>Ordenar por
+          <select class="field" aria-label="Ordenar por" [value]="sort().key" (change)="sortBy($any($event.target).value)">
+            @for (key of sortKeys; track key) { <option [value]="key">{{ specs[key].label }}</option> }
+          </select>
+        </label>
+        <button type="button" class="btn-ghost" (click)="sortBy(sort().key)" aria-label="Inverter ordem">↕ Ordem</button>
+      </div>
+      <table class="responsive-table" appResponsiveTable role="table">
+        <thead role="rowgroup">
+          <tr role="row">
             <th class="col-candidate" [attr.aria-sort]="ariaSort('nome')"><button type="button" class="th-sort" (click)="sortBy('nome')">Candidato<span class="th-sort__icon" aria-hidden="true"></span></button></th>
             <th [attr.aria-sort]="ariaSort('fase')"><button type="button" class="th-sort" (click)="sortBy('fase')">Fase<span class="th-sort__icon" aria-hidden="true"></span></button></th>
             <th [attr.aria-sort]="ariaSort('experiencia')"><button type="button" class="th-sort" (click)="sortBy('experiencia')">Experiência<span class="th-sort__icon" aria-hidden="true"></span></button></th>
@@ -59,10 +67,10 @@
             <th class="col-action">Ação</th>
           </tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           @for (c of visibleViews(); track c.id) {
-            <tr>
-              <td>
+            <tr role="row">
+              <td role="cell" data-label="Candidato">
                 <div class="candidate-cell">
                   <div class="avatar" [style.background]="c.avatarBg" [style.color]="c.avatarColor">{{ c.initials }}</div>
                   <div class="candidate-cell__info">
@@ -71,24 +79,24 @@
                   </div>
                 </div>
               </td>
-              <td><span class="phase-pill">{{ phaseLabel(c.phase) }}</span></td>
-              <td><span class="cell-text">{{ c.experience }}</span></td>
-              <td><span class="cell-text">{{ c.location }}</span></td>
-              <td>
+              <td role="cell" data-label="Fase"><span class="phase-pill">{{ phaseLabel(c.phase) }}</span></td>
+              <td role="cell" data-label="Experiência"><span class="cell-text">{{ c.experience }}</span></td>
+              <td role="cell" data-label="Localização"><span class="cell-text">{{ c.location }}</span></td>
+              <td role="cell" data-label="Match IA">
                 <div class="ring" [style]="c.ringStyle">
                   <div class="ring__hole">
                     <span>{{ c.pctLabel }}</span>
                   </div>
                 </div>
               </td>
-              <td><span class="status-pill" [style.color]="c.statusColor" [style.background]="c.statusBg">{{ c.status }}</span></td>
-              <td><span class="cell-text" [attr.title]="c.appliedAt | date: 'dd/MM/yyyy HH:mm'">{{ c.appliedLabel }}</span></td>
-              <td class="col-action">
+              <td role="cell" data-label="Status"><span class="status-pill" [style.color]="c.statusColor" [style.background]="c.statusBg">{{ c.status }}</span></td>
+              <td role="cell" data-label="Candidatura"><span class="cell-text" [attr.title]="c.appliedAt | date: 'dd/MM/yyyy HH:mm'">{{ c.appliedLabel }}</span></td>
+              <td role="cell" data-label="Ação" class="col-action">
                 <a [routerLink]="['/campanhas', campaignId(), 'candidatos', c.id]" class="btn-ghost view-btn">Ver perfil</a>
               </td>
             </tr>
           } @empty {
-            <tr>
+            <tr role="row">
               <td colspan="8">
                 <p class="empty-row">{{ query() ? 'Nenhum candidato encontrado para “' + query() + '”.' : 'Nenhum candidato nesta fase ainda.' }}</p>
               </td>
